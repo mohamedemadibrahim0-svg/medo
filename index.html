@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="cyber-night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="البورتفوليو الشخصي للمبرمج ميدو عماد (Mido Emad) - خبير في Web Dev, App Dev, Graphic Design, و Cyber Security بتصميم Cyberpunk تفاعلي خارق.">
+  <meta name="keywords" content="Mido Emad, ميدو عماد, Cyberpunk Portfolio, Web Developer, Cybersecurity, App Developer, Graphic Designer">
+  <meta name="author" content="Mido Emad">
+  <title>MIDO EMAD // CYBER MATRIX // V3.0 ROOT TERMINAL</title>
+
+  <!-- Google Fonts: Monospace & Cyberpunk Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cyber-body">
+
+  <!-- CRT Scanlines Overlay -->
+  <div class="crt-overlay" id="crtOverlay"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- Background Interactive Canvas -->
+  <canvas id="cyberMatrixCanvas" class="matrix-canvas"></canvas>
+
+  <!-- Top Cyber HUD Header -->
+  <header class="cyber-header" id="cyberHeader">
+    <div class="hud-container">
+      <div class="brand-zone">
+        <div class="cyber-glitch-logo" data-text="MIDO_EMAD.exe">
+          <span class="logo-bracket">[</span>
+          <span class="logo-text">MIDO_EMAD</span>
+          <span class="logo-ext">.exe</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <div class="status-badge" id="systemStatusBadge">
+          <span class="pulse-dot"></span>
+          <span class="status-txt">CORE: ONLINE</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="cyber-nav" id="cyberNav">
+        <a href="#hero" class="nav-item active" data-nav="hero">
+          <span class="nav-index">01.</span>
+          <span class="nav-label">الرئيسية // ROOT</span>
+        </a>
+        <a href="#about" class="nav-item" data-nav="about">
+          <span class="nav-index">02.</span>
+          <span class="nav-label">الهوية // BIO</span>
+        </a>
+        <a href="#skills" class="nav-item" data-nav="skills">
+          <span class="nav-index">03.</span>
+          <span class="nav-label">الترسانة // ARSENAL</span>
+        </a>
+        <a href="#projects" class="nav-item" data-nav="projects">
+          <span class="nav-index">04.</span>
+          <span class="nav-label">المشاريع // OPS</span>
+        </a>
+        <a href="#ctf-section" class="nav-item ctf-nav-item" data-nav="ctf">
+          <span class="nav-index">05.</span>
+          <span class="nav-label">تحدي الـ CTF 🛡️</span>
+        </a>
+        <a href="#contact" class="nav-item" data-nav="contact">
+          <span class="nav-index">06.</span>
+          <span class="nav-label">الاتصال // LINK</span>
+        </a>
+      </nav>
+
+      <!-- Quick Action Controls (Audio, Terminal, Themes) -->
+      <div class="hud-controls">
+        <!-- Audio Synth Toggle -->
+        <button class="cyber-btn-icon" id="audioToggleBtn" title="تبديل المؤثرات الصوتية (Audio FX)" aria-label="Audio FX">
+          <svg class="icon-svg audio-on-icon" viewBox="0 0 24 24">
+            <path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-svg audio-off-icon hidden" viewBox="0 0 24 24">
+            <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="sound-wave-bars">
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+
+        <!-- Terminal Quick Launch -->
+        <button class="cyber-btn-icon" id="terminalToggleBtn" title="فتح نافذة سطر الأوامر (Terminal CLI)" aria-label="Terminal">
+          <span class="btn-prompt">&gt;_</span>
+        </button>
+
+        <!-- Theme Switcher Dropdown Trigger -->
+        <div class="theme-dropdown-wrapper">
+          <button class="cyber-theme-btn" id="themeDropdownTrigger">
+            <span class="theme-color-preview"></span>
+            <span class="theme-selected-name" id="currentThemeLabel">Cyber Night</span>
+            <span class="theme-arrow">▼</span>
+          </button>
+          <div class="theme-dropdown-menu" id="themeDropdownMenu">
+            <div class="theme-opt active" data-set-theme="cyber-night">
+              <span class="theme-chip theme-cyber-night"></span>
+              <div class="theme-info">
+                <strong>Cyber Night</strong>
+                <small>أسود + أزرق نيون مشع</small>
+              </div>
+            </div>
+            <div class="theme-opt" data-set-theme="crimson-code">
+              <span class="theme-chip theme-crimson-code"></span>
+              <div class="theme-info">
+                <strong>Crimson Code</strong>
+                <small>أسود + أحمر كريمسون فتاك</small>
+              </div>
+            </div>
+            <div class="theme-opt" data-set-theme="elite-noir">
+              <span class="theme-chip theme-elite-noir"></span>
+              <div class="theme-info">
+                <strong>Elite Noir</strong>
+                <small>أسود فخم + ذهبي ملكي</small>
+              </div>
+            </div>
+            <div class="theme-opt" data-set-theme="matrix">
+              <span class="theme-chip theme-matrix"></span>
+              <div class="theme-info">
+                <strong>Matrix Green</strong>
+                <small>أسود تيرمينال + أخضر فسفوري</small>
+              </div>
+            </div>
+            <div class="theme-opt" data-set-theme="royal-tech">
+              <span class="theme-chip theme-royal-tech"></span>
+              <div class="theme-info">
+                <strong>Royal Tech</strong>
+                <small>أسود + برغندي بنفسجي فخم</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="cyber-btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live System Telemetry HUD Bar -->
+  <aside class="system-telemetry-bar">
+    <div class="telemetry-item">
+      <span class="tel-label">LOC:</span>
+      <span class="tel-value">CAIRO, EG // 30.0444° N</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="tel-label">UPTIME:</span>
+      <span class="tel-value" id="uptimeLiveCounter">CALCULATING...</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="tel-label">FIREWALL:</span>
+      <span class="tel-value tel-success">ACTIVE [100%]</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="tel-label">MEM_USE:</span>
+      <span class="tel-value" id="memUsageValue">24.8%</span>
+    </div>
+    <div class="telemetry-item hide-mobile">
+      <span class="tel-label">SYS_TIME:</span>
+      <span class="tel-value" id="liveClockEgypt">--:--:--</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="cyber-main-content">
+
+    <!-- HERO SECTION -->
+    <section class="cyber-section hero-section" id="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="terminal-tag">
+            <span class="tag-icon">⚡</span>
+            <span class="tag-txt">INITIALIZING SYSTEM_ROOT://MIDO_EMAD</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="greeting">أنا</span>
+            <span class="glitch-name" data-text="ميدو عماد">ميدو عماد</span>
+            <span class="alias-tag">/ MIDO EMAD</span>
+          </h1>
+
+          <div class="cyber-typewriter-box">
+            <span class="prompt-symbol">&gt;</span>
+            <span class="typewriter-text" id="typewriterTarget"></span>
+            <span class="typewriter-cursor">_</span>
+          </div>
+
+          <p class="hero-description">
+            مطور برمجيات متعدد المهارات وخبير أمن سيبراني ومصمم واجهات رقمية. أقوم ببناء حلول برمجية خارقة، أنظمة ويب وتطبيقات فائقة الأداء، وهياكل أمنية منيعة من قلب الكود.
+          </p>
+
+          <!-- Hero Action CTAs -->
+          <div class="hero-cta-group">
+            <a href="#projects" class="cyber-btn primary-btn">
+              <span class="btn-glitch-fx"></span>
+              <span class="btn-text">استكشاف العمليات البرمجية</span>
+              <span class="btn-corner tl"></span>
+              <span class="btn-corner br"></span>
+            </a>
+            <button class="cyber-btn secondary-btn" id="heroLaunchTerminalBtn">
+              <span class="btn-icon">&gt;_</span>
+              <span class="btn-text">فتح الـ Terminal</span>
+            </button>
+            <a href="#ctf-section" class="cyber-btn ctf-btn-pulse">
+              <span class="btn-icon">🔓</span>
+              <span class="btn-text">تحدي الـ CTF</span>
+            </a>
+          </div>
+
+          <!-- Quick Stat Counters -->
+          <div class="hero-stats-row">
+            <div class="stat-card">
+              <div class="stat-val" data-count="4">4+</div>
+              <div class="stat-title">محاور تخصص رئيسية</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" data-count="99">99.9%</div>
+              <div class="stat-title">كفاءة تشغيل الأنظمة</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" data-count="247">24/7</div>
+              <div class="stat-title">حماية واختراق واجهات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Cyber Visual Card (Avatar / Matrix Hologram) -->
+        <div class="hero-visual">
+          <div class="cyber-frame-wrapper">
+            <div class="frame-scanner-line"></div>
+            <div class="cyber-avatar-card">
+              <div class="card-hud-top">
+                <span class="hud-code">DEV_ID: #2009-1027</span>
+                <span class="hud-status">ENCRYPTED</span>
+              </div>
+              <div class="avatar-graphic">
+                <div class="cyber-hex-ring"></div>
+                <div class="cyber-avatar-symbol">
+                  <div class="symbol-core">&lt;ME /&gt;</div>
+                  <div class="orbit-particle p1"></div>
+                  <div class="orbit-particle p2"></div>
+                  <div class="orbit-particle p3"></div>
+                </div>
+              </div>
+              <div class="card-hud-bottom">
+                <div class="spec-tags">
+                  <span class="spec-tag">WEB_DEV</span>
+                  <span class="spec-tag">APP_DEV</span>
+                  <span class="spec-tag">DESIGN</span>
+                  <span class="spec-tag">SEC_OPS</span>
+                </div>
+                <div class="telemetry-meter">
+                  <div class="meter-bar" style="width: 95%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & IDENTITY SECTION -->
+    <section class="cyber-section" id="about">
+      <div class="section-header">
+        <div class="sec-index">// 02. SYSTEM_SPEC</div>
+        <h2 class="sec-title">بطاقة الهوية والبيانات الشخصية</h2>
+        <div class="sec-divider"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="cyber-panel bio-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title">mido_profile.json</span>
+          </div>
+          <div class="panel-body json-viewer">
+            <pre><code class="language-json">{
+  <span class="json-key">"operator"</span>: <span class="json-str">"Mido Emad (ميدو عماد)"</span>,
+  <span class="json-key">"date_of_birth"</span>: <span class="json-str">"2009-10-27"</span>,
+  <span class="json-key">"origin"</span>: <span class="json-str">"Egypt (مصر)"</span>,
+  <span class="json-key">"clearance_level"</span>: <span class="json-num">5</span> <span class="json-comment">// Root Admin</span>,
+  <span class="json-key">"disciplines"</span>: [
+    <span class="json-str">"Full-Stack Web Development"</span>,
+    <span class="json-str">"Mobile Application Engineering"</span>,
+    <span class="json-str">"UI/UX & Graphic Cyber Aesthetics"</span>,
+    <span class="json-str">"Cyber Security & Penetration Testing"</span>
+  ],
+  <span class="json-key">"status"</span>: <span class="json-str">"Available for High-Impact Projects"</span>,
+  <span class="json-key">"motto"</span>: <span class="json-str">"Turning complex logic into unbreachable digital art."</span>
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="cyber-panel specs-panel">
+          <div class="panel-header">
+            <span class="panel-title">الركائز الأساسية // CORE ATTRIBUTES</span>
+          </div>
+          <div class="panel-body">
+            <div class="attribute-list">
+              <div class="attr-box">
+                <div class="attr-icon">💻</div>
+                <div class="attr-content">
+                  <h4>Web & Cloud Architect</h4>
+                  <p>بناء منصات ويب متقدمة بالغة السرعة متوافقة مع أحدث المعايير البرمجية وحماية XSS/CSRF.</p>
+                </div>
+              </div>
+              <div class="attr-box">
+                <div class="attr-icon">📱</div>
+                <div class="attr-content">
+                  <h4>Cross-Platform Mobile Apps</h4>
+                  <p>تطوير تطبيقات هواتف ذكية انسيابية تعتمد على تجربة مستخدم سلسة وأداء عتادي فائق.</p>
+                </div>
+              </div>
+              <div class="attr-box">
+                <div class="attr-icon">🎨</div>
+                <div class="attr-content">
+                  <h4>Cyber Visuals & UI/UX Design</h4>
+                  <p>ابتكار واجهات بصرية وجرافيك حديث ذو طابع مستقبلي يجذب الأنظار ويرفع من قيمة المنتج.</p>
+                </div>
+              </div>
+              <div class="attr-box">
+                <div class="attr-icon">🛡️</div>
+                <div class="attr-content">
+                  <h4>Offensive & Defensive Security</h4>
+                  <p>فحص الثغرات، حماية البيانات، تشفير الاتصالات، وحل تحديات الـ CTF والهندسة العكسية.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS ARSENAL SECTION WITH LIVE HOVER CODE SNIPPETS -->
+    <section class="cyber-section" id="skills">
+      <div class="section-header">
+        <div class="sec-index">// 03. TECH_STACK</div>
+        <h2 class="sec-title">ترسانة التقنيات وأشرطة الأكواد البرمجية</h2>
+        <p class="sec-subtitle">قف بالمؤشر (Hover) على أي مهارة لمعاينة الكود البرمجي الخاص بها فوراً!</p>
+        <div class="sec-divider"></div>
+      </div>
+
+      <!-- Skills Layout: Grid with Integrated Code Inspector HUD -->
+      <div class="skills-master-layout">
+        <!-- Category 1: Web Development -->
+        <div class="cyber-panel skill-category-panel">
+          <div class="panel-header">
+            <span class="cat-badge">01</span>
+            <span class="panel-title">تطوير الويب // WEB DEV</span>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card" data-code="web-frontend">
+              <div class="skill-icon">⚡</div>
+              <div class="skill-name">Modern JS / TypeScript</div>
+              <div class="skill-level"><span style="width: 95%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="web-react">
+              <div class="skill-icon">⚛️</div>
+              <div class="skill-name">React & Next.js</div>
+              <div class="skill-level"><span style="width: 90%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="web-backend">
+              <div class="skill-icon">🟢</div>
+              <div class="skill-name">Node.js / Express API</div>
+              <div class="skill-level"><span style="width: 88%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="web-css">
+              <div class="skill-icon">🎨</div>
+              <div class="skill-name">Tailwind / Vanilla CSS3</div>
+              <div class="skill-level"><span style="width: 96%;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: App Development -->
+        <div class="cyber-panel skill-category-panel">
+          <div class="panel-header">
+            <span class="cat-badge">02</span>
+            <span class="panel-title">تطوير التطبيقات // APP DEV</span>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card" data-code="app-flutter">
+              <div class="skill-icon">💙</div>
+              <div class="skill-name">Flutter & Dart</div>
+              <div class="skill-level"><span style="width: 90%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="app-native">
+              <div class="skill-icon">📱</div>
+              <div class="skill-name">React Native</div>
+              <div class="skill-level"><span style="width: 85%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="app-firebase">
+              <div class="skill-icon">🔥</div>
+              <div class="skill-name">Firebase / Supabase</div>
+              <div class="skill-level"><span style="width: 92%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="app-state">
+              <div class="skill-icon">🔄</div>
+              <div class="skill-name">State Management</div>
+              <div class="skill-level"><span style="width: 89%;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Cyber Security -->
+        <div class="cyber-panel skill-category-panel">
+          <div class="panel-header">
+            <span class="cat-badge">03</span>
+            <span class="panel-title">الأمن السيبراني // CYBER SECURITY</span>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card" data-code="sec-pen">
+              <div class="skill-icon">🎯</div>
+              <div class="skill-name">Penetration Testing</div>
+              <div class="skill-level"><span style="width: 92%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="sec-crypto">
+              <div class="skill-icon">🔐</div>
+              <div class="skill-name">Cryptography & Hashing</div>
+              <div class="skill-level"><span style="width: 95%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="sec-linux">
+              <div class="skill-icon">🐧</div>
+              <div class="skill-name">Linux & Bash Scripting</div>
+              <div class="skill-level"><span style="width: 94%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="sec-net">
+              <div class="skill-icon">🌐</div>
+              <div class="skill-name">Network Traffic Analysis</div>
+              <div class="skill-level"><span style="width: 88%;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 4: Graphic Design & UI/UX -->
+        <div class="cyber-panel skill-category-panel">
+          <div class="panel-header">
+            <span class="cat-badge">04</span>
+            <span class="panel-title">الجرافيك والتصميم // GRAPHIC & UI</span>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card" data-code="des-figma">
+              <div class="skill-icon">📐</div>
+              <div class="skill-name">Figma Prototyping</div>
+              <div class="skill-level"><span style="width: 95%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="des-adobe">
+              <div class="skill-icon">🎨</div>
+              <div class="skill-name">Photoshop & Illustrator</div>
+              <div class="skill-level"><span style="width: 90%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="des-cyber">
+              <div class="skill-icon">🌌</div>
+              <div class="skill-name">Cyberpunk Branding</div>
+              <div class="skill-level"><span style="width: 98%;"></span></div>
+            </div>
+            <div class="skill-card" data-code="des-motion">
+              <div class="skill-icon">🎬</div>
+              <div class="skill-name">Motion Design & CSS FX</div>
+              <div class="skill-level"><span style="width: 92%;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Code Snippet Preview HUD -->
+      <div class="code-inspector-hud" id="codeInspectorHud">
+        <div class="hud-header">
+          <div class="hud-tab active">
+            <span class="tab-indicator">●</span>
+            <span id="activeSnippetFileName">snippet_inspector.js</span>
+          </div>
+          <span class="hud-note">LIVE CODE HOVER PREVIEW</span>
+        </div>
+        <div class="hud-code-content">
+          <pre><code id="codeSnippetBody">// قف بالفأرة على أي مهارة في الأعلى لرؤية الكود الحقيقي المخصص لها!
+// Hover over any skill above to view actual implementation code snippets.
+
+const cyberOperator = {
+  name: "Mido Emad",
+  status: "ONLINE",
+  securityCheck: () => "ACCESS_GRANTED"
+};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE SECTION -->
+    <section class="cyber-section" id="projects">
+      <div class="section-header">
+        <div class="sec-index">// 04. OPERATIONS</div>
+        <h2 class="sec-title">المشاريع البارزة والعمليات الرقمية</h2>
+        <div class="sec-divider"></div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card cyber-panel">
+          <div class="project-hud-bar">
+            <span class="proj-id">OP_01</span>
+            <span class="proj-type">CYBER_SECURITY</span>
+          </div>
+          <div class="project-body">
+            <div class="proj-badge">SENTINEL SCANNER</div>
+            <h3 class="proj-title">أداة فحص الثغرات والشبكات المتقدمة</h3>
+            <p class="proj-desc">
+              نظام متكامل لتحليل حزم البيانات واكتشاف منافذ الشبكة المفتوحة ومحاكاة هجمات الـ DDoS مع تقارير أمنية مشفرة.
+            </p>
+            <div class="tech-stack-tags">
+              <span>Python</span>
+              <span>Scapy</span>
+              <span>Cryptography</span>
+              <span>Socket API</span>
+            </div>
+            <div class="proj-links">
+              <button class="cyber-btn-sm" onclick="triggerTerminalWithCmd('cat project_sentinel.log')">معاينة التقرير &gt;</button>
+              <span class="proj-status active">LIVE READY</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card cyber-panel">
+          <div class="project-hud-bar">
+            <span class="proj-id">OP_02</span>
+            <span class="proj-type">WEB_DEVELOPMENT</span>
+          </div>
+          <div class="project-body">
+            <div class="proj-badge">NEON MATRIX E-COMMERCE</div>
+            <h3 class="proj-title">منصة تجارة إلكترونية فائقة السرعة</h3>
+            <p class="proj-desc">
+              متجر رقمي بواجهات Cyberpunk متفاعلة يدعم الدفع الآمن، إدارة المنتجات اللحظية، وتحديث المخزون عبر WebSockets.
+            </p>
+            <div class="tech-stack-tags">
+              <span>Next.js</span>
+              <span>TailwindCSS</span>
+              <span>Node.js</span>
+              <span>PostgreSQL</span>
+            </div>
+            <div class="proj-links">
+              <button class="cyber-btn-sm" onclick="triggerTerminalWithCmd('cat project_ecommerce.log')">استعراض البنية &gt;</button>
+              <span class="proj-status active">PRODUCTION</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card cyber-panel">
+          <div class="project-hud-bar">
+            <span class="proj-id">OP_03</span>
+            <span class="proj-type">APP_DEVELOPMENT</span>
+          </div>
+          <div class="project-body">
+            <div class="proj-badge">CYBER VAULT MOBILE</div>
+            <h3 class="proj-title">تطبيق الخزينة المشفرة للهواتف</h3>
+            <p class="proj-desc">
+              تطبيق لحفظ كلمات المرور والملاحظات السرية مع تشفير طرفي AES-256، قفل بيومتري، ومزامنة فورية مشفرة.
+            </p>
+            <div class="tech-stack-tags">
+              <span>Flutter</span>
+              <span>Dart</span>
+              <span>AES-256</span>
+              <span>Biometrics</span>
+            </div>
+            <div class="proj-links">
+              <button class="cyber-btn-sm" onclick="triggerTerminalWithCmd('cat project_vault.log')">فحص التشفير &gt;</button>
+              <span class="proj-status active">APP STORE</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card cyber-panel">
+          <div class="project-hud-bar">
+            <span class="proj-id">OP_04</span>
+            <span class="proj-type">GRAPHIC_UI_UX</span>
+          </div>
+          <div class="project-body">
+            <div class="proj-badge">NEOM FUTURE UI KIT</div>
+            <h3 class="proj-title">نظام تصميم جرافيك وواجهات مستقبلي</h3>
+            <p class="proj-desc">
+              حزمة تصميم مكونات وأنظمة بصرية متقدمة بأسلوب الـ Dark Futuristic تضم أكثر من 200 مكون وشاشات تفاعلية.
+            </p>
+            <div class="tech-stack-tags">
+              <span>Figma</span>
+              <span>Photoshop</span>
+              <span>Design Tokens</span>
+              <span>Micro-Animations</span>
+            </div>
+            <div class="proj-links">
+              <button class="cyber-btn-sm" onclick="triggerTerminalWithCmd('cat project_designkit.log')">معاينة التصميم &gt;</button>
+              <span class="proj-status active">FIGMA COMMUNITY</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CYBER SECURITY MINI-CTF CHALLENGE SECTION -->
+    <section class="cyber-section ctf-zone" id="ctf-section">
+      <div class="ctf-container">
+        <div class="section-header">
+          <div class="sec-index">// 05. CYBER_CHALLENGE</div>
+          <h2 class="sec-title">تحدي الأمن السيبراني // MINI-CTF</h2>
+          <p class="sec-subtitle">اثبت جدارتك في الهاكينج وفك التشفير للوصول إلى تصريح ROOT!</p>
+          <div class="sec-divider"></div>
+        </div>
+
+        <div class="ctf-terminal-box cyber-panel">
+          <div class="panel-header">
+            <span class="panel-title">CTF_CHALLENGE_STATION.exe</span>
+            <span class="ctf-stage-badge" id="ctfStageBadge">STAGE 1/3</span>
+          </div>
+
+          <div class="ctf-body" id="ctfMainArea">
+            <!-- Stage 1 View -->
+            <div class="ctf-stage active" id="ctfStage1">
+              <div class="ctf-prompt-text">
+                <span class="threat-alert">⚠️ تم اعتراض إشارة مشفرة من الخادم:</span>
+                <p>قم بفك تشفير النص المشفر التالي للحصول على مفتاح المرور الأول (Decryption Flag):</p>
+                <div class="cipher-box" id="ctfCipher1">
+                  <code>TWlkb0VtYWRDTEkxMzM3</code>
+                </div>
+                <div class="ctf-hint-box">
+                  💡 تلميح: نوع التشفير شهير جداً ويبدأ بـ Base... (فك التشفير يعطي مفتاح المرور)
+                </div>
+              </div>
+              <div class="ctf-input-row">
+                <input type="text" class="cyber-input" id="ctfInput1" placeholder="أدخل النص المفكوك هنا (e.g. Mido...)">
+                <button class="cyber-btn primary-btn" id="ctfSubmitBtn1">تحقق من الشفرة &gt;</button>
+              </div>
+              <div class="ctf-feedback" id="ctfFeedback1"></div>
+            </div>
+
+            <!-- Stage 2 View -->
+            <div class="ctf-stage" id="ctfStage2">
+              <div class="ctf-prompt-text">
+                <span class="threat-alert">🛡️ جدار الحماية (Firewall Port Lock):</span>
+                <p>ما هو المنفذ القياسي (Port Number) المستخدم لبروتوكول الـ SSH المشفر؟</p>
+              </div>
+              <div class="ctf-input-row">
+                <input type="text" class="cyber-input" id="ctfInput2" placeholder="أدخل رقم المنفذ (Port number)...">
+                <button class="cyber-btn primary-btn" id="ctfSubmitBtn2">فتح المنفذ &gt;</button>
+              </div>
+              <div class="ctf-feedback" id="ctfFeedback2"></div>
+            </div>
+
+            <!-- Stage 3 View (Final Flag) -->
+            <div class="ctf-stage" id="ctfStage3">
+              <div class="ctf-prompt-text">
+                <span class="threat-alert">🔑 المرحلة الأخيرة: الحصول على تصريح Root:</span>
+                <p>اكتب الأمر السري <code>ROOT_ACCESS</code> لتأكيد الهوية والحصول على شارة الهاكر النهائي:</p>
+              </div>
+              <div class="ctf-input-row">
+                <input type="text" class="cyber-input" id="ctfInput3" placeholder="ROOT_ACCESS">
+                <button class="cyber-btn primary-btn" id="ctfSubmitBtn3">إرسال الـ Flag &gt;</button>
+              </div>
+              <div class="ctf-feedback" id="ctfFeedback3"></div>
+            </div>
+
+            <!-- Victory Badge View -->
+            <div class="ctf-victory-card hidden" id="ctfVictoryScreen">
+              <div class="trophy-icon">🏆</div>
+              <h3 class="victory-title">ROOT ACCESS GRANTED!</h3>
+              <p>مبروك! لقد اجتزت تحدي الأمن السيبراني بنجاح وحصلت على صلاحيات الـ Root في خوادم ميدو عماد.</p>
+              <div class="victory-flag">
+                FLAG: <code>FLAG{MIDO_EMAD_CYBER_MASTER_2026}</code>
+              </div>
+              <button class="cyber-btn primary-btn" onclick="resetCtf()">إعادة التحدي 🔄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CONTACT & COMMUNICATION HUB -->
+    <section class="cyber-section" id="contact">
+      <div class="section-header">
+        <div class="sec-index">// 06. TRANSMISSION</div>
+        <h2 class="sec-title">مركز التواصل وبدء العمل المشترك</h2>
+        <p class="sec-subtitle">اختر وسيلة الاتصال الأنسب لك أو أرسل رسالة مباشرة إلى الإيميل فوراً.</p>
+        <div class="sec-divider"></div>
+      </div>
+
+      <div class="contact-hub-grid">
+        <!-- Quick Smart Communication Cards -->
+        <div class="contact-channels-column">
+          <div class="cyber-panel">
+            <div class="panel-header">
+              <span class="panel-title">قنوات الاتصال المباشرة // DIRECT NODES</span>
+            </div>
+            <div class="panel-body channels-list">
+              <!-- WhatsApp Card -->
+              <a href="https://wa.me/201149652403?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%8A%D8%AF%D9%88%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D8%AF%D8%A1%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%B9%D9%83!" target="_blank" rel="noopener noreferrer" class="contact-channel-card whatsapp-card">
+                <div class="chan-icon">💬</div>
+                <div class="chan-details">
+                  <span class="chan-title">محادثة واتساب فورية</span>
+                  <span class="chan-val">01149652403</span>
+                  <span class="chan-badge">رد سريع ⚡</span>
+                </div>
+                <span class="chan-arrow">↗</span>
+              </a>
+
+              <!-- Direct Call Card -->
+              <a href="tel:01101697562" class="contact-channel-card phone-card">
+                <div class="chan-icon">📞</div>
+                <div class="chan-details">
+                  <span class="chan-title">اتصال هاتفي مباشر</span>
+                  <span class="chan-val">01101697562</span>
+                  <span class="chan-badge">مكالمة هاتفية</span>
+                </div>
+                <span class="chan-arrow">↗</span>
+              </a>
+
+              <!-- Direct Email Card -->
+              <a href="mailto:mohamed.ibrahim0@gmail.com?subject=مشروع جديد مع ميدو عماد" class="contact-channel-card email-card">
+                <div class="chan-icon">✉️</div>
+                <div class="chan-details">
+                  <span class="chan-title">البريد الإلكتروني المباشر</span>
+                  <span class="chan-val">mohamed.ibrahim0@gmail.com</span>
+                  <span class="chan-badge">Gmail Protocol</span>
+                </div>
+                <span class="chan-arrow">↗</span>
+              </a>
+
+              <!-- Social Media Row -->
+              <div class="social-links-grid">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-node insta" title="Instagram">
+                  <span>📸 Instagram</span>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-node tiktok" title="TikTok">
+                  <span>🎵 TikTok</span>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-node github" title="GitHub">
+                  <span>🐙 GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Direct Message Form -->
+        <div class="contact-form-column">
+          <div class="cyber-panel form-panel">
+            <div class="panel-header">
+              <span class="panel-title">إرسال رسالة مشفرة // SEND MESSAGE</span>
+              <span class="form-status" id="formStatusIndicator">READY</span>
+            </div>
+            <div class="panel-body">
+              <form class="cyber-form" id="cyberContactForm">
+                <div class="form-group">
+                  <label for="senderName">اسم المرسل // SENDER_NAME:</label>
+                  <input type="text" id="senderName" class="cyber-input" placeholder="اكتب اسمك أو اسم شركتك..." required>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="senderContact">رقم الهاتف أو الإيميل:</label>
+                    <input type="text" id="senderContact" class="cyber-input" placeholder="010xxxxxxx / mail@..." required>
+                  </div>
+                  <div class="form-group">
+                    <label for="serviceType">نوع الخدمة المطلوبة:</label>
+                    <select id="serviceType" class="cyber-select">
+                      <option value="Web Development">تطوير موقع ويب (Web Dev)</option>
+                      <option value="Mobile App">تطبيق موبايل (Mobile App)</option>
+                      <option value="Cyber Security">فحص وحماية أمنية (Security)</option>
+                      <option value="Graphic UI/UX">تصميم واجهات وجرافيك (UI/UX)</option>
+                      <option value="General Inquiry">استفسار عام</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="senderMessage">تفاصيل الرسالة أو المشروع // PAYLOAD:</label>
+                  <textarea id="senderMessage" class="cyber-textarea" rows="4" placeholder="اكتب تفاصيل الفكرة، الميزانية، أو الموعد المطلوب..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="cyber-btn primary-btn w-full" id="formSubmitBtn">
+                    <span class="btn-text">إرسال الرسالة إلى ميدو عماد 🚀</span>
+                  </button>
+                </div>
+              </form>
+
+              <div class="form-alert hidden" id="formAlertMessage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE AI ROBOT COMPANION (CSS/SVG/JS) -->
+  <div class="cyber-robot-assistant" id="cyberRobotContainer">
+    <div class="robot-speech-bubble" id="robotSpeechBubble">
+      <div class="bubble-header">
+        <span class="robot-name">AI_GUIDE://MIDO_BOT</span>
+        <button class="bubble-close" id="closeRobotBubbleBtn">&times;</button>
+      </div>
+      <div class="bubble-text" id="robotSpeechText">
+        أهلاً بك يا بطل في موقع ميدو عماد! 🚀 أنا مرشدك الذكي، يمكنك الضغط عليّ للاستكشاف أو فتح التيرمينال عبر الزر بالأعلى!
+      </div>
+      <div class="bubble-actions">
+        <button class="bubble-btn" id="robotBtnProjects">عرض المشاريع</button>
+        <button class="bubble-btn" id="robotBtnCtf">تحدي الـ CTF</button>
+        <button class="bubble-btn" id="robotBtnContact">تواصل فوراً</button>
+      </div>
+    </div>
+
+    <!-- Robot Character Body SVG -->
+    <div class="robot-figure" id="robotFigure" title="اضغط علي للتفاعل!">
+      <div class="robot-floating-wrapper">
+        <div class="robot-head">
+          <div class="robot-antenna">
+            <span class="antenna-bulb"></span>
+          </div>
+          <div class="robot-visor">
+            <div class="robot-eye eye-left"></div>
+            <div class="robot-eye eye-right"></div>
+          </div>
+          <div class="robot-mouth"></div>
+        </div>
+        <div class="robot-torso">
+          <div class="robot-core-reactor"></div>
+          <div class="robot-arm arm-left"></div>
+          <div class="robot-arm arm-right"></div>
+        </div>
+        <div class="robot-thruster">
+          <div class="thruster-glow"></div>
+        </div>
+      </div>
+      <span class="robot-click-hint">انقر عليّ! 🤖</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE TERMINAL CLI MODAL -->
+  <div class="terminal-modal" id="terminalModal">
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <div class="window-controls">
+          <span class="win-btn close" id="closeTerminalBtn" title="إغلاق">&times;</span>
+          <span class="win-btn minimize" id="minTerminalBtn" title="تصغير">-</span>
+          <span class="win-btn maximize" id="maxTerminalBtn" title="تكبير">+</span>
+        </div>
+        <div class="terminal-title">MIDO_EMAD@CYBER_ROOT: ~ (bash)</div>
+        <div class="terminal-badges">
+          <span class="t-badge">BASH 5.2</span>
+          <span class="t-badge">UTF-8</span>
+        </div>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="terminal-banner">
+  __  __ ___ ____   ___    _____ __  __    _    ____  
+ |  \/  |_ _|  _ \ / _ \  | ____|  \/  |  / \  |  _ \ 
+ | |\/| || || | | | | | | |  _| | |\/| | / _ \ | | | |
+ | |  | || || |_| | |_| | | |___| |  | |/ ___ \| |_| |
+ |_|  |_|___|____/ \___/  |_____|_|  |_/_/   \_\____/ 
+                                                      
+======================================================
+[+] Cyber Terminal System v3.0 initialized.
+[+] Type 'help' to see all available commands.
+[+] Type 'theme matrix' to switch theme instantly.
+[+] Type 'ctf' to jump into the security challenge.
+======================================================
+        </div>
+        <div id="terminalOutputHistory"></div>
+        <div class="terminal-input-line">
+          <span class="prompt-user">root@mido-emad</span>:<span class="prompt-path">~</span><span class="prompt-char">$</span>
+          <input type="text" class="terminal-input" id="terminalCliInput" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="cyber-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo-text">MIDO EMAD // 2009-2026</div>
+        <p>Built with pure precision, zero bloat, and maximum cyberpunk aesthetics.</p>
+      </div>
+      <div class="footer-info">
+        <span>Cairo, Egypt</span>
+        <span>•</span>
+        <span>WhatsApp: 01149652403</span>
+        <span>•</span>
+        <span>Email: mohamed.ibrahim0@gmail.com</span>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 MIDO EMAD. ALL RIGHTS RESERVED. SECURED WITH ROOT PRIVILEGES.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/robot.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/ctf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
